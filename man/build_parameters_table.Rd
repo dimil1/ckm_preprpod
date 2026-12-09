@@ -4,7 +4,7 @@
 \alias{build_parameters_table}
 \title{Generate parameter combinations table}
 \usage{
-build_parameters_table(Ds, Vs, jss = 0)
+build_parameters_table(Ds, Vs, jss = 0, Vmins = NULL)
 }
 \arguments{
 \item{Ds}{Integer vector. Deviation values}
@@ -12,6 +12,9 @@ build_parameters_table(Ds, Vs, jss = 0)
 \item{Vs}{Numeric vector. Variance values}
 
 \item{jss}{Integer vector. Sensitivity thresholds}
+
+\item{Vmins}{Numeric vector. Variances of the stacked matrix for large counts
+(NULL = no stacked matrix, NA = scenario without stacked matrix)}
 }
 \value{
 data.frame of parameter combinations

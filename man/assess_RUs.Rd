@@ -22,7 +22,9 @@ assess_RUs(
 
 \item{hrc_vars}{Named list. Hierarchical variables}
 
-\item{parametres}{data.frame. Parameter combinations to test with columns D, V, js}
+\item{parametres}{data.frame. Parameter combinations to test with columns D, V, js
+and optionally Vmin (variance of the stacked matrix for large counts;
+NA = no stacked matrix)}
 
 \item{confident}{integer. Official confidentiality threshold}
 

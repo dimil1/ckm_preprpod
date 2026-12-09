@@ -10,6 +10,7 @@ assess_RU(
   hrc_vars = NULL,
   D,
   V,
+  Vmin = NULL,
   js,
   confident,
   gv = 50,
