@@ -25,7 +25,7 @@ test_that("each cell is perturbed according to its cell key and the transition m
   tab <- ckm_table()
 
   for (js in c(0, 2)) {
-    res <- apply_ckm(tab, D = 5, V = 3, js = js)
+    res <- suppressMessages(apply_ckm(tab, D = 5, V = 3, js = js))
     merged <- with_keys(tab, res$tab)
     expected <- mapply(ckm_lookup, merged$nb_obs, merged$ckey, MoreArgs = list(ptab = res$ptab))
 
@@ -36,7 +36,7 @@ test_that("each cell is perturbed according to its cell key and the transition m
 
 test_that("counts above the last row of the matrix are perturbed with that row", {
   tab <- ckm_table()
-  res <- apply_ckm(tab, D = 5, V = 3)
+  res <- suppressMessages(apply_ckm(tab, D = 5, V = 3))
   merged <- with_keys(tab, res$tab)
   large <- merged[merged$nb_obs > 5, ]
 
@@ -46,7 +46,7 @@ test_that("counts above the last row of the matrix are perturbed with that row",
 })
 
 test_that("perturbation respects D and js and never produces negative counts", {
-  res <-suppressMessages( apply_ckm(ckm_table(), D = 30, V = 20, js = 2))
+  res <- suppressMessages(apply_ckm(ckm_table(), D = 30, V = 20, js = 2))
   deviation <- res$tab$nb_obs_ckm - res$tab$nb_obs
 
   expect_true(all(abs(deviation) <= 50))
@@ -79,7 +79,7 @@ test_that("a cell shared by two tables receives the same perturbation in both", 
 })
 
 test_that("utility measures are computed on the perturbed table", {
-  res <- apply_ckm(ckm_table(), D = 5, V = 3)
+  res <- suppressMessages(apply_ckm(ckm_table(), D = 5, V = 3))
   o <- res$tab$nb_obs
   p <- res$tab$nb_obs_ckm
 
@@ -95,7 +95,7 @@ test_that("empty cells stay at zero and are left out of the utility measures", {
     nb_obs = c(0L, 0L, 3L, 12L),
     ckey = c(0.01, 0.99, 0.5, 0.25)
   )
-  res <- apply_ckm(tab, D = 3, V = 1)
+  res <- suppressMessages(apply_ckm(tab, D = 3, V = 1))
   non_empty <- res$tab[res$tab$nb_obs > 0, ]
 
   expect_equal(res$tab$nb_obs_ckm[res$tab$nb_obs == 0], c(0, 0))
@@ -152,13 +152,13 @@ test_that("stack must provide both D and V", {
 })
 
 test_that("extra arguments are forwarded to the transition matrix", {
-  res <-  suppressMessages(apply_ckm(ckm_table(), D = 3, V = 1, pstay = 0.5))
+  res <- suppressMessages(apply_ckm(ckm_table(), D = 3, V = 1, pstay = 0.5))
 
   expect_true(all(res$ptab@pParams@pstay == 0.5))
 })
 
 test_that("non-numeric extra arguments are forwarded unchanged", {
-  res <- suppressMessages(apply_ckm(ckm_table(), D = 5,V = 1, mono = FALSE))
+  res <- suppressMessages(apply_ckm(ckm_table(), D = 5, V = 1, mono = FALSE))
 
   expect_s4_class(res$ptab, "ptable")
   expect_false(any(res$ptab@pParams@mono))

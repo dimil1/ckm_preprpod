@@ -4,7 +4,8 @@
 #'
 #' @param microdata data.frame. Input microdata
 #' @param nb_decim Integer. Key precision (auto-calculated if NULL)
-#' 
+#' @param bits Integer between 1 and 32. Key precision in bits
+#'
 #' @return data.table with added 'rkey' column
 #' @export
 #' @examples
@@ -14,13 +15,13 @@
 #'
 #' @importFrom stats runif
 #' @importFrom data.table as.data.table
-build_individual_keys <- function(microdata, nb_decim = NULL){
+build_individual_keys <- function(microdata, bits=32L, nb_decim = NULL){
 
   assertthat::assert_that(
     is.data.frame(microdata),
     msg = "The input data must be a data frame."
   )
-  
+
   N <- nrow(microdata)
 
   assertthat::assert_that(
@@ -28,14 +29,19 @@ build_individual_keys <- function(microdata, nb_decim = NULL){
     msg = "The input data must contain at least one row."
   )
   assertthat::assert_that(
-    is.null(nb_decim) || (is.numeric(nb_decim) && length(nb_decim) == 1 && nb_decim >= 0),
-    msg = "nb_decim must be a non-negative numeric value or NULL."
+    is.numeric(bits), length(bits) == 1, bits == round(bits), bits >= 1, bits <= 32,
+    msg = "bits must be an integer between 1 and 32."
   )
 
-  if(is.null(nb_decim)) nb_decim <- min(ceiling(5+log(N)/log(10)), 20)
+  if (!is.null(nb_decim)) {
+    warning("`nb_decim` is deprecated and ignored: decimal rounding of the keys ",
+            "Use `bits` instead (default 32 = full runif() precision).", call. = FALSE)
+  }
+
+  rk <- floor(stats::runif(N) * 2^bits) / 2^bits
 
   mdata <- data.table::as.data.table(microdata)
-  mdata[ , rkey := round(stats::runif(N, 0, 1), digits = nb_decim)]
+  mdata[ , rkey := rk]
 
   return(mdata)
 }
