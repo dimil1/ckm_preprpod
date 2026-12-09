@@ -44,8 +44,8 @@ check_inputs <- function(o, p) {
     stop("Original and perturbed vectors must not contain NA values.")
   }
 
-  o <- o[o > 0]
   p <- p[o > 0]
+  o <- o[o > 0]
   # some null values are removed to avoid division by zero
   # the perturbation of a null value (o=0) is not considered in the Hellinger distance
 
