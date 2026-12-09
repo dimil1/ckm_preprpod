@@ -164,10 +164,14 @@ apply_ckm <- function(
     dplyr::rename_with(~cnt_var_ckm, res_ckm)
 
   # Risk measures if empirical frequencies are provided in tab_data
-  if (!is.null(p_hat) & !is.null(I) & !is.null(J)) {
-    risque <- assess_risk(mat_trans, p_hat, I, J)
-  } else {
+  if (is.null(I) || is.null(J)) {
+    message("`I` and/or `J` arguments are not provided, therefore risk measures will not be computed")
     risque <- NULL
+  } else if (is.null(p_hat)) {
+    message("`tab_data` is not a list(tab = ..., freq = ...), therefore risk measures will not be computed")
+    risque <- NULL
+  } else {
+    risque <- assess_risk(mat_trans, p_hat, I, J)
   }
 
   # Utility measures
