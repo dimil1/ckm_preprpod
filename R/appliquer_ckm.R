@@ -120,8 +120,9 @@ apply_ckm <- function(
   )
 
   # Build the perturbation table
-  args_add <- c(...)
-  args_trans <- if (length(args_add) == 0) as.list(c(D = D, V = V, js = js)) else as.list(c(D = D, V = V, js = js, args_add))
+  # args_add <- c(...)
+  # args_trans <- if (length(args_add) == 0) as.list(c(D = D, V = V, js = js)) else as.list(c(D = D, V = V, js = js, args_add))
+  args_trans <- c(list(D = D, V = V, js = js), list(...))
 
   if(is.null(stack)){
 
@@ -144,6 +145,10 @@ apply_ckm <- function(
     args_trans <- append( args_trans, stack )
     mat_trans <- do.call("build_stacked_matrix", args_trans)
 
+  }
+
+  if (is.null(mat_trans)) {
+    stop("The transition matrix could not be built with these parameters.")
   }
 
   tab_pert <- prepare_perturbation_table(mat_trans)
